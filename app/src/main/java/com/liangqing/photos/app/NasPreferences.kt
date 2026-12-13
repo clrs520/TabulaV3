@@ -287,8 +287,8 @@ class NasPreferences(context: Context) {
         private const val KEY_EXEC_DONE = "exec_checkpoint_done"
         private const val KEY_EXEC_AT = "exec_checkpoint_at"
 
-        private const val DEFAULT_ENDPOINT = "http://192.168.6.110:5005"
-        private const val DEFAULT_PHOTOS_PATH = "网盘备份/手机/diting/diting相册备份"
+        private const val DEFAULT_ENDPOINT = "http://192.168.1.10:5005"
+        private const val DEFAULT_PHOTOS_PATH = "网盘备份/手机/demo/demo相册备份"
 
         /** 用户已把隔离目录搬到备份根之外；放备份根里面会被极空间相册重新索引。 */
         private const val DEFAULT_QUARANTINE_PATH = "临时备份/图片暂存/_liangqing_quarantine"

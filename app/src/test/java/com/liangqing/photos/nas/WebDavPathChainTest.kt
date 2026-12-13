@@ -20,7 +20,7 @@ class WebDavPathChainTest {
 
     @Test
     fun deepestPathIsTheLastAncestorSoCreationOrderIsTopDown() {
-        val target = NasPath.of("/sata11-acct/网盘备份/手机/diting/diting相册备份/_liangqing_quarantine/2026-10/Camera")
+        val target = NasPath.of("/sata11-acct/网盘备份/手机/demo/demo相册备份/_liangqing_quarantine/2026-10/Camera")
         val ancestors = WebDavNasClient.creatableAncestors(target).map { it.value }
 
         assertEquals(7, ancestors.size)

@@ -44,7 +44,7 @@ class SyncExecutorConsentBatchTest {
         override suspend fun commitObserved(observed: ObservedState) = true
     }
 
-    private val root = NasPath.of("/sata11-acct/网盘备份/手机/diting/diting相册备份")
+    private val root = NasPath.of("/sata11-acct/网盘备份/手机/demo/demo相册备份")
 
     @Test
     fun everyPhoneUriPromisedThisRoundRidesOneConsentRequest() = runBlocking {

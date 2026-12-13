@@ -69,7 +69,7 @@ adb -s "$S" shell "am start -n com.liangqing.photos/com.tabula.v3.MainActivity"
 adb -s "$S" shell "settings put system font_scale 1.0"; adb -s "$S" shell "wm density reset"
 ```
 
-> 备用机（原生 320dp）可用同样方式交叉验证：`adb connect 192.168.6.73:41565`，
+> 备用机（原生 320dp）可用同样方式交叉验证：`adb connect 192.168.1.22:41565`，
 > 它 `wm density` override 540，**不要 reset**（reset 会变 480=360dp）。
 
 ## 4. 建议的动手顺序

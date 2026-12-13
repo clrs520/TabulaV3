@@ -24,7 +24,7 @@ import org.junit.Test
  */
 class NasScanReportMappingTest {
 
-    private val scopeKey = "http://192.168.6.110:5005|sata11|相册备份"
+    private val scopeKey = "http://192.168.1.10:5005|sata11|相册备份"
     private val atMillis = 1_793_860_000_000L
 
     private fun backlog(

@@ -16,8 +16,8 @@ class NasPreferencesTest {
     @Before
     fun setUp() {
         prefs = NasPreferences(ApplicationProvider.getApplicationContext<Application>())
-        prefs.shareName = "sata11-13689098019"
-        prefs.photosBackupRelativePath = "网盘备份/手机/diting/diting相册备份"
+        prefs.shareName = "sata11-13800000000"
+        prefs.photosBackupRelativePath = "网盘备份/手机/demo/demo相册备份"
     }
 
     /**
@@ -30,7 +30,7 @@ class NasPreferencesTest {
         val quarantineRoot = prefs.configuredQuarantineRoot()!!
 
         assertEquals(
-            "/sata11-13689098019/临时备份/图片暂存/_liangqing_quarantine",
+            "/sata11-13800000000/临时备份/图片暂存/_liangqing_quarantine",
             quarantineRoot.value
         )
         assertEquals(
@@ -43,7 +43,7 @@ class NasPreferencesTest {
     fun quarantineRootFollowsUserEditedPath() {
         prefs.quarantineRelativePath = "/别处/暂存/_liangqing_quarantine/"
 
-        assertEquals("/sata11-13689098019/别处/暂存/_liangqing_quarantine", prefs.configuredQuarantineRoot()!!.value)
+        assertEquals("/sata11-13800000000/别处/暂存/_liangqing_quarantine", prefs.configuredQuarantineRoot()!!.value)
     }
 
     /** 清空输入框不能让 MOVE 目标变成不确定 —— 退回旧位置，而不是 null 或共享根。 */
@@ -52,7 +52,7 @@ class NasPreferencesTest {
         prefs.quarantineRelativePath = "   "
 
         assertEquals(
-            "/sata11-13689098019/网盘备份/手机/diting/diting相册备份/_liangqing_quarantine",
+            "/sata11-13800000000/网盘备份/手机/demo/demo相册备份/_liangqing_quarantine",
             prefs.configuredQuarantineRoot()!!.value
         )
     }

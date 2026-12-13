@@ -131,7 +131,7 @@ class NasConnectionActionsTest {
 
         /** 配一套填全的配置（共享名 + 照片路径都非空，才能拼出根路径）。 */
         fun configured(): Rig {
-            host.endpoint = "http://192.168.6.110:5005"
+            host.endpoint = "http://192.168.1.10:5005"
             host.username = "lqtest"
             host.password = "lqtest"
             host.shareName = "sata11"
@@ -160,7 +160,7 @@ class NasConnectionActionsTest {
     @Test
     fun `填了一部分时报没填全且不发请求`() {
         val rig = Rig()
-        rig.host.endpoint = "http://192.168.6.110:5005"
+        rig.host.endpoint = "http://192.168.1.10:5005"
         runBlocking { rig.actions.testConnection()?.join() }
 
         val failed = rig.host.status as? ConnectionStatus.Failed
@@ -177,7 +177,7 @@ class NasConnectionActionsTest {
     @Test
     fun `拼不出照片根时按配置不全处理`() {
         val rig = Rig()
-        rig.host.endpoint = "http://192.168.6.110:5005"
+        rig.host.endpoint = "http://192.168.1.10:5005"
         rig.host.username = "lqtest"
         rig.host.password = "lqtest"
         rig.host.shareName = "sata11"
@@ -276,7 +276,7 @@ class NasConnectionActionsTest {
         runBlocking {
             rig.actions.saveConnection(
                 NasConnectionDraft(
-                    endpoint = "http://192.168.6.110:5005/",
+                    endpoint = "http://192.168.1.10:5005/",
                     username = "lqtest",
                     password = "lqtest",
                     shareName = "sata11",
@@ -287,7 +287,7 @@ class NasConnectionActionsTest {
         }
 
         val draft = rig.host.applied ?: throw AssertionError("六件套必须原样交给宿主落盘")
-        assertEquals("http://192.168.6.110:5005/", draft.endpoint)
+        assertEquals("http://192.168.1.10:5005/", draft.endpoint)
         assertEquals("lqtest", draft.username)
         assertEquals("lqtest", draft.password)
         assertEquals("sata11", draft.shareName)
@@ -295,7 +295,7 @@ class NasConnectionActionsTest {
         assertEquals("临时备份/图片暂存", draft.quarantinePath)
         assertEquals(1, rig.host.applyCalls)
         assertEquals(1, rig.created)
-        assertEquals("用的必须是刚落盘的新配置", "http://192.168.6.110:5005/", rig.configs.single().baseUrl)
+        assertEquals("用的必须是刚落盘的新配置", "http://192.168.1.10:5005/", rig.configs.single().baseUrl)
         assertEquals("lqtest", rig.configs.single().username)
         assertTrue(rig.host.status is ConnectionStatus.Ok)
     }
@@ -320,10 +320,10 @@ class NasConnectionActionsTest {
     @Test
     fun `缩略图 URL 逐段严格编码且前缀只去尾部斜杠`() {
         val rig = Rig()
-        rig.host.endpoint = "http://192.168.6.110:5005/"
+        rig.host.endpoint = "http://192.168.1.10:5005/"
 
         assertEquals(
-            "http://192.168.6.110:5005/sata11/%E7%9B%B8%E5%86%8C%E5%A4%87%E4%BB%BD/QuarkScan/001%281%29.jpg",
+            "http://192.168.1.10:5005/sata11/%E7%9B%B8%E5%86%8C%E5%A4%87%E4%BB%BD/QuarkScan/001%281%29.jpg",
             rig.actions.urlFor("/sata11/相册备份/QuarkScan/001(1).jpg")
         )
     }

@@ -15,14 +15,14 @@ class MultiStatusParserTest {
 
     private fun realShapedFixture() = """
         <?xml version="1.0" encoding="utf-8"?><D:multistatus xmlns:D="DAV:">
-        <D:response><D:href>/sata11-13689098019/%E7%BD%91%E7%9B%98%E5%A4%87%E4%BB%BD/DCIM/2026-10/</D:href>
+        <D:response><D:href>/sata11-13800000000/%E7%BD%91%E7%9B%98%E5%A4%87%E4%BB%BD/DCIM/2026-10/</D:href>
         <D:propstat><D:prop>
         <D:creationdate>2026-10-25T07:04:34Z</D:creationdate>
         <D:getetag>5ad0599e9dded24a-65ea4d369a662</D:getetag>
         <D:getlastmodified>Sun, 25 Oct 2026 07:04:34 GMT</D:getlastmodified>
         <D:resourcetype><D:collection></D:collection></D:resourcetype>
         </D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response>
-        <D:response><D:href>/sata11-13689098019/%E7%BD%91%E7%9B%98%E5%A4%87%E4%BB%BD/DCIM/2026-10/Camera_XHS_1792582158927.jpg</D:href>
+        <D:response><D:href>/sata11-13800000000/%E7%BD%91%E7%9B%98%E5%A4%87%E4%BB%BD/DCIM/2026-10/Camera_XHS_1792582158927.jpg</D:href>
         <D:propstat><D:prop>
         <D:getcontentlength>443362</D:getcontentlength>
         <D:getcontenttype>image/jpeg</D:getcontenttype>
@@ -30,7 +30,7 @@ class MultiStatusParserTest {
         <D:getlastmodified>Wed, 21 Oct 2026 11:29:19 GMT</D:getlastmodified>
         <D:resourcetype></D:resourcetype>
         </D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response>
-        <D:response><D:href>/sata11-13689098019/%E7%BD%91%E7%9B%98%E5%A4%87%E4%BB%BD/DCIM/2026-10/171d3ed0 马赛克 &amp; 100%+.jpg</D:href>
+        <D:response><D:href>/sata11-13800000000/%E7%BD%91%E7%9B%98%E5%A4%87%E4%BB%BD/DCIM/2026-10/171d3ed0 马赛克 &amp; 100%+.jpg</D:href>
         <D:propstat><D:prop>
         <D:getcontentlength>100</D:getcontentlength>
         <D:resourcetype></D:resourcetype>
@@ -43,7 +43,7 @@ class MultiStatusParserTest {
         val items = parse(realShapedFixture())
 
         val self = items.first()
-        assertEquals("/sata11-13689098019/网盘备份/DCIM/2026-10", self.path.value)
+        assertEquals("/sata11-13800000000/网盘备份/DCIM/2026-10", self.path.value)
         assertTrue("目录条目标为 collection", self.isCollection)
         assertEquals("2026-10", self.displayName)
         assertEquals(null, self.sizeBytes)
@@ -63,7 +63,7 @@ class MultiStatusParserTest {
     fun decodesPercentEscapedNonAsciiNames() {
         val file = parse(realShapedFixture())[1]
 
-        assertTrue(file.path.value.startsWith("/sata11-13689098019/网盘备份/"))
+        assertTrue(file.path.value.startsWith("/sata11-13800000000/网盘备份/"))
     }
 
     @Test

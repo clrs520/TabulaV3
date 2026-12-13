@@ -74,19 +74,19 @@ class CrashLogTest {
     @Test
     fun diagnosticsNeverContainsThePassword() {
         NasPreferences(context).apply {
-            endpoint = "http://192.168.6.110:5005"
-            username = "13689098019"
+            endpoint = "http://192.168.1.10:5005"
+            username = "13800000000"
             password = "Sup3rS3cretNAS"
-            shareName = "sata11-13689098019"
+            shareName = "sata11-13800000000"
         }
 
         val text = CrashLog.diagnostics(context)
 
         assertFalse("密码不得出现在诊断信息里", text.contains("Sup3rS3cretNAS"))
-        assertTrue(text, text.contains("13689098019"))
+        assertTrue(text, text.contains("13800000000"))
         assertTrue("要能看出密码到底填没填，但不暴露内容",
             text.contains(context.getString(com.tabula.v3.R.string.crash_diag_password_hidden)))
-        assertTrue("连接配置本身要保留，否则没法远程排查", text.contains("http://192.168.6.110:5005"))
+        assertTrue("连接配置本身要保留，否则没法远程排查", text.contains("http://192.168.1.10:5005"))
         assertTrue(text, text.contains("临时备份/图片暂存/_liangqing_quarantine"))
     }
 

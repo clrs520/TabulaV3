@@ -16,10 +16,10 @@ import org.robolectric.RobolectricTestRunner
 /**
  * 打真实极空间的集成测试。凭证只从环境变量读取，绝不写进仓库。
  *
- *   LIANGQING_DAV_URL=http://192.168.6.110:5005
+ *   LIANGQING_DAV_URL=http://192.168.1.10:5005
  *   LIANGQING_DAV_USER / LIANGQING_DAV_PASS
  *   LIANGQING_DAV_SHARE=sata11-...                            共享根路径名
- *   LIANGQING_DAV_PHOTOS=网盘备份/手机/diting/diting相册备份        相册备份相对路径
+ *   LIANGQING_DAV_PHOTOS=网盘备份/手机/demo/demo相册备份        相册备份相对路径
  *   LIANGQING_DAV_ALLOW_WRITE=1                               只有设了才执行写测试
  *
  * 未设置相应变量时用例自动跳过，因此不会混进常规单测。

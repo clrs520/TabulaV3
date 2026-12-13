@@ -20,7 +20,7 @@ import org.junit.Test
  */
 class SyncExecutorHalfStateTest {
 
-    private val photosRoot = NasPath.of("/sata11-acct/网盘备份/手机/diting/diting相册备份")
+    private val photosRoot = NasPath.of("/sata11-acct/网盘备份/手机/demo/demo相册备份")
     private val quarantineRoot = photosRoot.child("_liangqing_quarantine")
 
     private class RecordingNas : NasClient {

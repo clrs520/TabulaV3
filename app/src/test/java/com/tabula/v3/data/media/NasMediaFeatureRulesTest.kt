@@ -14,7 +14,7 @@ import org.junit.Test
  */
 class NasMediaFeatureRulesTest {
 
-    private val dcim = "/sata11/网盘备份/手机/diting/diting相册备份/DCIM/2025-07"
+    private val dcim = "/sata11/网盘备份/手机/demo/demo相册备份/DCIM/2025-07"
 
     // ===== 命名命中：零流量那一半 =====
 

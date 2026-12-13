@@ -12,8 +12,11 @@
   **远端现状**：主仓 = **`clrs520/LiangQing`（私有，1367 笔 / 1126 个文件，默认分支 master）**，
   本地 `master` 跟踪 `lq/master`，日常 `git push` 就推这里。原仓 `origin` 只读（403）；
   备份分支 `clrs520/TabulaV3:r977-p1-16-cleanup` 还在。
-  ⚠️ **仓库保持私有的理由**：`NasPreferences.kt` 里有默认局域网地址、测试与 `.workbuddy/memory/` 里有
-  真实 NAS 账号/共享名，要公开得先清一遍（未做）。
+  ✅ **工作区已扫过一遍（r978）**：默认局域网地址、账号、共享名、备份路径前缀全部换成占位
+ （`192.168.1.10` / `13800000000` / `…/demo/demo相册备份`），共改 35 个文件、只改值不改行数；
+  单测 **1791 / 0 / 8**。
+  ⚠️ **还不能公开**：`git` 历史里仍是旧值（1367 笔），且仓库里有 64 MB 的 `app/release/*.apk`。
+  完整清单见 `docs/PUBLISH-CHECKLIST.md`。
   **已拍板（用户）**：本项目按**独立衍生项目**维护，不合并回上游 —— 上游 README 自己就推荐
   以 fork 形式分发（ertutio/TabulaV3），我们 README 也已按原协议第 2 条写衍生声明。草稿 PR
   `Doryoku1223/TabulaV3#17` 已带说明关闭。上游 `e5eaeb3c`（媒体身份 + 恢复前校验）不搬代码，
@@ -3652,7 +3655,7 @@ r916 之前它是全仓唯一「行为级重写且零测试」的模块（只有
 - `tools/lq_i18n_baseline.py --file` 的路径是**相对 `app/src/main/java` 且带 `com/` 前缀**（`com/tabula/v3/...`）。
   写成 `tabula/v3/...` 不会报错、只会**什么都不改**（还打印 `baseline written`），很容易误判成"已更新"。
 - 计数归零的文件会**整行从基线里消失**，不是写成 0 —— `git diff` 里看到 `-` 行才是对的。
-- 备机 adb 端口每轮都变，`adb devices` 里已有的那条就是它（这轮 `192.168.6.73:36079`）；
+- 备机 adb 端口每轮都变，`adb devices` 里已有的那条就是它（这轮 `192.168.1.22:36079`）；
   熄屏时 `exec-out screencap` 只得到一张全黑 14 KB 图 —— 先 `input keyevent 224` 唤醒。
 - 顶栏热区实测要点：点搜索图标后**键盘会挡住整屏**，此时按一次返回只收键盘；连按两次返回才回图库页。
   别把「同尺寸的两张截图」当成点击失败（这次就差点误判）。
@@ -4197,7 +4200,7 @@ APK 168,147,622 B。**没出货**（无实测不出包）。
 ### r847（2026-11-25 22:3x）—— P1-03 设备实测：修「播完点播放没反应」（出货 663）
 
 **设备**：0.00 时 `adb devices` 为空、mDNS 无广播，用户重开无线调试后连上备用机 **SM‑G970U**
-（`192.168.6.73:33247`）。⚠️ 本环境 adb server 每条命令都会被回收，命令要自带 `adb start-server` + `adb connect`。
+（`192.168.1.22:33247`）。⚠️ 本环境 adb server 每条命令都会被回收，命令要自带 `adb start-server` + `adb connect`。
 牌堆卡片链路在模拟器（tdashcam_phone）补测 —— 真机牌堆顶是用户照片，滑走会写「已看过」，不碰。
 
 **真机实测（r846 包，662）**
@@ -4392,7 +4395,7 @@ APK 168,147,622 B。**没出货**（无实测不出包）。
 **① P0-01「撤销后清单刷新」端到端验完（模拟器 + mock NAS，不是真 NAS）**
 
 - 环境：`node tools/mock-nas/disk_server.mjs .lq-mock-nas 8645`（lqtest/lqtest，`http://10.0.2.2:8645`）。目录按 App
-  默认口径重组：`lqshare/网盘备份/手机/diting/diting相册备份/{Camera,WeChat}` + `lqshare/临时备份/图片暂存/_liangqing_quarantine`。
+  默认口径重组：`lqshare/网盘备份/手机/demo/demo相册备份/{Camera,WeChat}` + `lqshare/临时备份/图片暂存/_liangqing_quarantine`。
   12 个夹具推进 `/sdcard/DCIM/Camera`，NAS 侧补齐成**同名同字节** ⇒ 12/12 对齐。
 - **先踩到的坎（以前没人记过）**：手机侧有 13306 个 dashcam 视频 ⇒ 匹配率 0% ⇒ `MATCH_RATE_TOO_LOW` 熔断，
   `NAS 独有 43 项 · 已熔断`，隔离被 `canCleanUp` 整段拦下。**解法**：设置 → NAS → 备份范围 → 同步的手机文件夹

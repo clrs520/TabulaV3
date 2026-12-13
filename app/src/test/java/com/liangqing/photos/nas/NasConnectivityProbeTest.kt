@@ -7,7 +7,7 @@ import org.junit.Test
 
 class NasConnectivityProbeTest {
 
-    private val root = NasPath.of("/sata11-13689098019/网盘备份/手机/diting/diting相册备份")
+    private val root = NasPath.of("/sata11-13800000000/网盘备份/手机/demo/demo相册备份")
 
     private class FakeNas(private val existing: Set<String>) : NasClient {
         val requested = mutableListOf<String>()
@@ -33,11 +33,11 @@ class NasConnectivityProbeTest {
 
         assertEquals(
             listOf(
-                "/sata11-13689098019",
-                "/sata11-13689098019/网盘备份",
-                "/sata11-13689098019/网盘备份/手机",
-                "/sata11-13689098019/网盘备份/手机/diting",
-                "/sata11-13689098019/网盘备份/手机/diting/diting相册备份"
+                "/sata11-13800000000",
+                "/sata11-13800000000/网盘备份",
+                "/sata11-13800000000/网盘备份/手机",
+                "/sata11-13800000000/网盘备份/手机/demo",
+                "/sata11-13800000000/网盘备份/手机/demo/demo相册备份"
             ),
             steps.map { it.value }
         )
@@ -56,7 +56,7 @@ class NasConnectivityProbeTest {
         val report = NasConnectivityProbe(nas).probe(root)
 
         assertEquals(1, report.steps.count { it.outcome != PathProbeReport.OK })
-        assertEquals("/sata11-13689098019", report.firstFailure?.path?.value)
+        assertEquals("/sata11-13800000000", report.firstFailure?.path?.value)
         assertTrue("共享根失败要判成共享名/网络问题", report.failedAtShareRoot)
         assertEquals(0, report.reachedDepth)
         assertEquals("失败后不该继续问更深的层", 1, nas.requested.size)
@@ -66,10 +66,10 @@ class NasConnectivityProbeTest {
     @Test
     fun identifiesADeepPathFailureAsAWrongFolderPath() = runBlocking {
         val existing = setOf(
-            "/sata11-13689098019",
-            "/sata11-13689098019/网盘备份",
-            "/sata11-13689098019/网盘备份/手机",
-            "/sata11-13689098019/网盘备份/手机/diting"
+            "/sata11-13800000000",
+            "/sata11-13800000000/网盘备份",
+            "/sata11-13800000000/网盘备份/手机",
+            "/sata11-13800000000/网盘备份/手机/demo"
         )
 
         val report = NasConnectivityProbe(FakeNas(existing)).probe(root)
@@ -77,7 +77,7 @@ class NasConnectivityProbeTest {
         assertEquals(false, report.failedAtShareRoot)
         assertEquals(4, report.reachedDepth)
         assertEquals(
-            "/sata11-13689098019/网盘备份/手机/diting/diting相册备份",
+            "/sata11-13800000000/网盘备份/手机/demo/demo相册备份",
             report.firstFailure?.path?.value
         )
     }
