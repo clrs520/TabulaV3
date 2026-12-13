@@ -893,6 +893,7 @@ r958 当晚设备锁屏拿不到真机同状态截图，用这条替代）；护
 
 | 项 | 说明 |
 |---|---|
+| 🟡 上游 `e5eaeb3c` 的「媒体身份」与「恢复前校验」—— 只借思路，不搬代码 | 上游把媒体身份定义成 `(卷名, MediaStore _ID)`（`MediaItemKey` + `mediaItemKeyFromUri`），并给 `DealtCard` 加 `cardVolumeName`、恢复前用 `decideRestoreAction(uri, verification)` 分 PROCEED / KEEP_UNKNOWN / DROP_MISSING 三态。对照我们：①冷却池键**已经是 URI 字符串**（`AppPreferences.getCooldownImageKeys` 注释就写明照片/视频 `_ID` 重号问题）⇒ 不需要；②我们**没有** `volumeName`，查询走 `EXTERNAL_CONTENT_URI` 合并视图，`DealtCard` 只存裸 `id`、`DrawModeParams` 重建按 `it.id ==` 匹配 ⇒ **插 SD 卡/多卷设备**时同数值 id 会串到另一卷；单卷机器（小米 14）无风险；③`RecycleBinManager` 恢复前只有 `recycleBinFile.exists()`，没有「MediaStore 那一行是否还在」的核验 ⇒ 这是真实差异，但恢复是往我们隔离区里复制，风险低。**结论：现在不改**，等有 SD 卡场景或真出现串图再动手；真要改按 ①②③ 分三笔，别整包引上游文件 |
 | ✅ 320dp + 字号 2.0：完成页折行后三枚按钮不等高 → **r946 已修（Robolectric 几何断言）** | r946 用 `rememberCompletionButtonBand` 取「最长标签宽度 = 共享内容带、带内 2 行实测最大高度 = 三枚共同下限高度」。英文 320dp/2.0 实测（`BatchCompletionActionsGeometryEnglishTest`）：修复前三枚 132 / 132 / 被裁到屏外，修复后**三枚等高 260px**、最长文案确实折两行且文字不被裁；中文 1.0 的 411dp 档仍是 44dp / 内容居中，**逐像素未变**。同档「1 left to sort」距胶囊顶仅 8.6dp 那条是另一件事，仍在下面记着
 | 🟡 同类未修的元数据截断（r942/r943 已修本地卡与 NAS 卡首行） | 仍会截断的只剩：`showCardLocation` 打开时该行追加 `· 地名`（默认关；2.0 下只剩约 1.7 个汉字宽度，「日期在最前且完整」优先级正确，**接受省略**）。NAS 卡第二行（文件名·大小）是 `Micro` 下限，2.0 下仍省略 —— 属既定行为 |
 | ✅ 字号 2.0 档完成页「必须滚动」→ **r942 已改自适应紧凑版式** | 触发：`fontScale >= 1.75` 或视口 `< 560dp`；压缩 8 项（logo 140→96、标题后 24→12、页面上下 32→20、卡内 24→20 / 16→12、卡后 32→20、按钮间 12→10 ×2、字节行 12→8），合计 ≈112dp，够盖住 320dp/2.0 实测超出的 167px。**1.0 / 1.5 取的全是原值 ⇒ 像素不变**；滚动仍作兜底 |

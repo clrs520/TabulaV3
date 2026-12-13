@@ -10,8 +10,11 @@
 - **基线**：`master` 干净；**r977 的代码提交 = 本轮 commit**，其后只应有文档提交（`git log --oneline | head`）；
   代码 **r977**，版本 **786 / 0.62.98-liangqing**（`app/build.gradle.kts:34`）。
   **远端现状**：原仓 `origin` 只读（403），已 fork 到 `clrs520/TabulaV3` 并把整条线推成分支
-  `r977-p1-16-cleanup`（1314 笔，备份已落地），草稿 PR 是 `Doryoku1223/TabulaV3#17`。
-  PR 当前 **CONFLICTING**：上游比我们多 5 笔（含 #16 的 110 文件改动），要合并得先解冲突再过一轮真机。
+  `r977-p1-16-cleanup`（备份已落地）。
+  **已拍板（用户）**：本项目按**独立衍生项目**维护，不合并回上游 —— 上游 README 自己就推荐
+  以 fork 形式分发（ertutio/TabulaV3），我们 README 也已按原协议第 2 条写衍生声明。草稿 PR
+  `Doryoku1223/TabulaV3#17` 已带说明关闭。上游 `e5eaeb3c`（媒体身份 + 恢复前校验）不搬代码，
+  只借思路，对照结论记在 `docs/TODO.md` P2。
 - **出货包**：`两清-r977-文档屏幕月份与MainActivity字面量收口-0.62.98.apk`（debug，134,752,231 B，md5 `2d2782b2bd2b8000beb8d80f01cee595`），
   **未装设备**。旧包全在仓库根目录，**不删**。
 - **门禁（r977 全量实跑，2m12s）**：`testDebugUnitTest` **1790 / 0 失败 / 8 skipped**
