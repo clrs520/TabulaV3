@@ -9,8 +9,11 @@
 
 - **基线**：`master` 干净；**r977 的代码提交 = 本轮 commit**，其后只应有文档提交（`git log --oneline | head`）；
   代码 **r977**，版本 **786 / 0.62.98-liangqing**（`app/build.gradle.kts:34`）。
-  **远端现状**：原仓 `origin` 只读（403），已 fork 到 `clrs520/TabulaV3` 并把整条线推成分支
-  `r977-p1-16-cleanup`（备份已落地）。
+  **远端现状**：主仓 = **`clrs520/LiangQing`（私有，1367 笔 / 1126 个文件，默认分支 master）**，
+  本地 `master` 跟踪 `lq/master`，日常 `git push` 就推这里。原仓 `origin` 只读（403）；
+  备份分支 `clrs520/TabulaV3:r977-p1-16-cleanup` 还在。
+  ⚠️ **仓库保持私有的理由**：`NasPreferences.kt` 里有默认局域网地址、测试与 `.workbuddy/memory/` 里有
+  真实 NAS 账号/共享名，要公开得先清一遍（未做）。
   **已拍板（用户）**：本项目按**独立衍生项目**维护，不合并回上游 —— 上游 README 自己就推荐
   以 fork 形式分发（ertutio/TabulaV3），我们 README 也已按原协议第 2 条写衍生声明。草稿 PR
   `Doryoku1223/TabulaV3#17` 已带说明关闭。上游 `e5eaeb3c`（媒体身份 + 恢复前校验）不搬代码，
