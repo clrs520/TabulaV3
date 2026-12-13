@@ -11,7 +11,7 @@
 | NAS 默认备份路径 | `网盘备份/手机/demo/demo相册备份`（个人目录名换掉） | `NasPreferences.kt` `DEFAULT_PHOTOS_PATH` |
 | NAS 账号 | 原手机号形状的账号 → `13800000000` | 测试 11 个文件 + 文档 |
 | 共享名 | `sata11-<账号>` → `sata11-13800000000` | 测试 + 文档 |
-| 局域网 IP | 原 `192.168.6` 网段四台 → `192.168.1.10 / .20 / .21 / .22` | 测试、文档、`AndroidManifest.xml` 注释 |
+| 局域网 IP | 原内网四台（手机/平板/NAS）→ `192.168.1.10 / .20 / .21 / .22` | 测试、文档、`AndroidManifest.xml` 注释 |
 
 - 共改 **35 个文件**，只替换值，不增删行（`git diff --numstat` 前后行数相等）。
 - 验证：`:app:testDebugUnitTest` → **1791 条 / 0 失败 / 0 error / 8 skipped**，日志 `.shots/test-scrub.log`。
